@@ -40,6 +40,10 @@ def main():
         fail(f"review is {len(words)} words, over the {MAX_WORDS} limit")
     if len(words) < 1:
         fail("review contains no words")
+    if review[-1] not in ".!?":
+        fail("review must end with terminal punctuation (one sentence)")
+    if review.count(".") + review.count("!") + review.count("?") > 1:
+        fail("review must be a single sentence")
     if "http://" in review or "https://" in review or "www." in review:
         fail("review must not contain a link")
 
